@@ -25,11 +25,15 @@ func snippetView(w http.ResponseWriter, r *http.Request) {
 func snippetCreate(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("Create a New Snippet"))
 }
+func snippetCreatePost(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte("Post for New Snippet"))
+}
 func main() {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/{$}", home)
-	mux.HandleFunc("/snippet/view/{id}", snippetView)
-	mux.HandleFunc("/snippet/create", snippetCreate)
+	mux.HandleFunc("GET /{$}", home)
+	mux.HandleFunc("GET /snippet/view/{id}", snippetView)
+	mux.HandleFunc("GET /snippet/create", snippetCreate)
+	mux.HandleFunc("POST /snippet/create", snippetCreatePost)
 	log.Print("Starting server on :4000")
 
 	err := http.ListenAndServe(":4000", mux)
