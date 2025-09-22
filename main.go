@@ -26,6 +26,12 @@ func snippetCreate(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("Create a New Snippet"))
 }
 func snippetCreatePost(w http.ResponseWriter, r *http.Request) {
+	w.Header().Add("Server", "Go")
+	// Must preceed WriteHeader
+	w.WriteHeader(201) //Can be called only once per response
+	// WriteHeader must preceed Write
+	// w.WriteHeader(http.StatusCreated) Can also be used for using Constants
+
 	w.Write([]byte("Post for New Snippet"))
 }
 func main() {
