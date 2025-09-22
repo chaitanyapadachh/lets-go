@@ -18,8 +18,8 @@ func snippetView(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	msg := fmt.Sprintf("View a Specific Snippet with ID %d", int_id)
-	w.Write([]byte(msg))
+	fmt.Fprintf(w, "View a Specific Snippet with ID %d", int_id)
+	// Any function writing to custom writer can be used instead of w.Write
 	fmt.Printf("Id is %d\n", int_id)
 }
 func snippetCreate(w http.ResponseWriter, r *http.Request) {
